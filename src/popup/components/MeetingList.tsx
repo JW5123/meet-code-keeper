@@ -1,10 +1,12 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
-import { Copy, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { Copy, Pencil, Plus, Search, Settings, Trash2 } from 'lucide-react'
 import type { Meeting, Meetings } from '../../domain/meeting'
 import { search } from '../../domain/search'
 import { read, watch } from '../../storage/meetings'
 
 interface Props {
+  settings: () => void
   query: string
   notice: string
   change: (text: string) => void
@@ -12,7 +14,8 @@ interface Props {
   remove: (item: Meeting) => void
 }
 
-export default function MeetingList({ query, notice, change, edit, remove }: Props) {
+export default function MeetingList({ query, notice, change, edit, remove, settings }: Props) {
+  const { t } = useTranslation()
   const [items, setItems] = useState<Meetings>()
   const [failed, setFailed] = useState(false)
   const [retry, setRetry] = useState(0)
@@ -51,32 +54,35 @@ export default function MeetingList({ query, notice, change, edit, remove }: Pro
     <>
       <header className="flex items-center justify-between">
         <h1><img src="/icons/48.png" width="26" alt="" />Meet Code Keeper</h1>
-        <button className="primary" disabled={!items || failed} onClick={() => edit(null)}><Plus />新增會議</button>
+        <button onClick={settings} aria-label={t('settings')} title={t('settings')}><Settings /></button>
       </header>
-      <label className="relative">
-        <Search className="absolute top-3 left-3 size-4 text-slate-500" />
-        <input className="pl-9" aria-label="搜尋會議" placeholder="搜尋名稱或代碼" value={query}
-          onCompositionStart={() => setComposition(query)}
-          onCompositionEnd={() => setComposition(undefined)}
-          onChange={e => { setFeedback(undefined); change(e.target.value) }} />
-      </label>
-      {notice && <p role="status" className="text-teal-800">{notice}</p>}
-      {failed ? <p role="alert">讀取失敗，請重試 <button onClick={() => setRetry(retry + 1)}>重試</button></p>
+      <div className="flex items-center gap-2">
+        <label className="relative min-w-0 flex-1">
+          <Search className="absolute top-3 left-3 size-4 text-slate-500" />
+          <input className="pl-9" aria-label={t('search')} placeholder={t('placeholder')} value={query}
+            onCompositionStart={() => setComposition(query)}
+            onCompositionEnd={() => setComposition(undefined)}
+            onChange={e => { setFeedback(undefined); change(e.target.value) }} />
+        </label>
+        <button className="primary shrink-0" disabled={!items || failed} onClick={() => edit(null)}><Plus />{t('add')}</button>
+      </div>
+      {notice && <p role="status" className="text-teal-800">{t(notice)}</p>}
+      {failed ? <p role="alert">{t('readFailed')} <button onClick={() => setRetry(retry + 1)}>{t('retry')}</button></p>
         : items && !matches.length ? <p className="py-8 text-center text-slate-500" role="status">
-          {items.length ? '找不到符合的會議' : '尚無會議'}
+          {items.length ? t('noMatch') : t('empty')}
         </p> : <ul className="divide-y divide-slate-200 overflow-y-auto">
           {matches.map(item => <li key={item.id} className="py-3 first:pt-1">
             <h2 className="text-base font-semibold wrap-anywhere">{item.name}</h2>
             <div className="flex items-center justify-between">
               <code className="select-all text-slate-600">{item.code}</code>
               <div className="flex text-xs">
-                <button onClick={() => copy(item)}><Copy />複製</button>
-                <button onClick={() => { setFeedback(undefined); edit(item) }}><Pencil />編輯</button>
-                <button className="text-red-700" onClick={() => { setFeedback(undefined); remove(item) }}><Trash2 />刪除</button>
+                <button onClick={() => copy(item)}><Copy />{t('copy')}</button>
+                <button onClick={() => { setFeedback(undefined); edit(item) }}><Pencil />{t('edit')}</button>
+                <button className="text-red-700" onClick={() => { setFeedback(undefined); remove(item) }}><Trash2 />{t('delete')}</button>
               </div>
             </div>
             {feedback?.id === item.id && <p role="status" className={feedback.ok ? 'text-teal-800' : 'text-red-700'}>
-              {feedback.ok ? '已複製' : '複製失敗，請手動複製'}
+              {feedback.ok ? t('copied') : t('copyFailed')}
             </p>}
           </li>)}
         </ul>}

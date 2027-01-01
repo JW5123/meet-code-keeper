@@ -4,7 +4,7 @@
 
 ## 使用技術
 
-Chrome Extension MV3、TypeScript、React、Tailwind CSS、Lucide React、Vite、CRXJS。
+Chrome Extension MV3、TypeScript、React、react-i18next、Tailwind CSS、Lucide React、Vite、CRXJS。
 
 ## 安裝
 
@@ -23,6 +23,7 @@ npm run build
 
 - **工具列**　開啟 Meet Code Keeper，按「新增會議」，輸入名稱與代碼或網址。清單可搜尋、複製、編輯與刪除。
 - **Meet 首頁**　點選代碼欄位，輸入名稱或部分代碼，選取結果後自行按「加入」。
+- **顯示語言**　點右上角齒輪，選擇自動偵測、繁體中文、English 或日本語。預設跟隨 Chrome 介面語言，未支援的語言使用繁體中文。設定會自動儲存並同步至 Meet 選單。
 
 ## 測試
 

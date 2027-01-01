@@ -36,6 +36,9 @@ async function launch() {
 test.beforeEach(async ({}, info) => {
   profile = info.outputPath('profile')
   await launch()
+  if (!info.title.startsWith('i18n')) {
+    await popup.evaluate(() => chrome.storage.local.set({ language: 'zh-Hant' }))
+  }
 })
 test.afterEach(async () => { await context?.close() })
 const button = (name: string) => popup.getByRole('button', { name, exact: true }).first()
@@ -43,6 +46,43 @@ const field = () => meet.locator('input').first()
 const menu = () => meet.locator('section[aria-label="Meet Code Keeper"]')
 const query = () => popup.getByLabel('搜尋會議')
 const saved = () => popup.evaluate(async () => (await chrome.storage.local.get('meetings')).meetings as import('../../src/domain/meeting').Meetings)
+
+test('i18n 自動偵測、手動切換、跨入口同步及偏好保留', async () => {
+  const ui = await popup.evaluate(() => chrome.i18n.getUILanguage())
+  const auto = /^ja/i.test(ui) ? 'ja' : /^en/i.test(ui) ? 'en' : 'zh-Hant'
+  const html = popup.locator('html')
+  await expect(html).toHaveAttribute('lang', auto)
+  await field().evaluate(el => {
+    el.setAttribute('placeholder', '会議コードまたはリンクを入力')
+    el.setAttribute('aria-label', '会議コードまたはリンクを入力')
+  })
+  await field().click()
+  await expect(menu()).toHaveAttribute('lang', auto)
+  await button(auto === 'en' ? 'Settings' : '設定').click()
+  const choice = (value: string) => popup.locator('input[value="' + value + '"]')
+  await expect(choice('auto')).toBeChecked()
+  await popup.getByText('日本語').click()
+  await expect(choice('ja')).toBeChecked()
+  await expect(menu()).toContainText('会議を追加してください')
+  await popup.reload()
+  await expect(popup.getByText('保存済みの会議はありません')).toBeVisible()
+  await button('設定').click()
+  await popup.getByText('English').click()
+  await expect(menu()).toContainText('Open Meet Code Keeper')
+  await button('Back').click()
+  await button('Add meeting').click()
+  await button('Save').click()
+  await expect(popup.getByText('Enter a valid Meet code or URL.')).toBeVisible()
+  await button('Cancel').click()
+  await button('Settings').click()
+  await popup.getByText('繁體中文').click()
+  await expect(menu()).toContainText('請從工具列')
+  await popup.getByText('自動偵測（跟隨瀏覽器）').click()
+  await expect(choice('auto')).toBeChecked()
+  await expect(html).toHaveAttribute('lang', auto)
+  await expect(menu()).toHaveAttribute('lang', auto)
+  expect(await saved()).toBeUndefined()
+})
 
 async function form(title: string, value: string) {
   await popup.getByLabel('會議名稱').fill(title)
