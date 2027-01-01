@@ -1,8 +1,8 @@
 # Meet Code Keeper
 
-[English](README.md) | 繁體中文
+[English](../README.md) | 繁體中文
 
-[![GitHub Release](https://img.shields.io/github/v/release/JW5123/meet-code-keeper)](https://github.com/JW5123/meet-code-keeper/releases/latest)
+[![GitHub Release](https://img.shields.io/github/v/release/JW5123/meet-code-keeper)](https://github.com/JW5123/meet-code-keeper/releases/latest) [![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
 **Meet Code Keeper** 是一款 Chrome 擴充功能，讓你用好記的名稱儲存常用的 Google Meet 會議。例如，把每週例會存成「專案晨會」，下次只要在 Meet 首頁輸入「晨會」，選取結果就能填入代碼，再按「加入」即可。
 
@@ -45,4 +45,4 @@ npx playwright install chromium --no-shell
 npm run test:e2e
 ```
 
-<!-- [需求規格](docs/MVP.md) · [測試報告](docs/TEST_REPORT.md) -->
+<!-- [需求規格](../docs/MVP.md) · [測試報告](../docs/TEST_REPORT.md) -->

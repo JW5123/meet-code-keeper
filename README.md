@@ -1,8 +1,8 @@
 # Meet Code Keeper
 
-English | [繁體中文](README.zh-TW.md)
+English | [繁體中文](i18n/README.zh-TW.md)
 
-[![GitHub Release](https://img.shields.io/github/v/release/JW5123/meet-code-keeper)](https://github.com/JW5123/meet-code-keeper/releases/latest)
+[![GitHub Release](https://img.shields.io/github/v/release/JW5123/meet-code-keeper)](https://github.com/JW5123/meet-code-keeper/releases/latest) [![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
 Save Google Meet links and codes under names you’ll remember. For example, save a meeting as **Project Standup**, type `standup` on the Meet homepage, and select the result to fill in the code. Click **Join** when you’re ready.
 
