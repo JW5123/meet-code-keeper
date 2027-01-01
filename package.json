@@ -1,0 +1,31 @@
+{
+  "name": "meet-code-keeper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run tests/unit",
+    "test:e2e": "npm run build && playwright test tests/e2e"
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2",
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/vite": "^4",
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^7",
+    "vitest": "3.2.6"
+  }
+}
