@@ -2,6 +2,7 @@ import type { Meetings } from '../domain/meeting'
 import { read, watch } from '../storage/meetings'
 import { observeInput } from './detectInput'
 import { bindMenu } from './dropdown'
+import { watchShowOnClick } from '../storage/showOnClick'
 
 let items: Meetings | undefined
 let menu: ReturnType<typeof bindMenu> | undefined
@@ -17,8 +18,16 @@ async function refresh() {
 
 function start() {
   const stop = watch(refresh)
+  let showOnClick: boolean | undefined
+  function applySetting(enabled: boolean) {
+    const initial = showOnClick === undefined
+    showOnClick = enabled
+    if (!enabled) menu?.close()
+    else if (initial) menu?.openIfFocused()
+  }
+  const stopSetting = watchShowOnClick(applySetting, () => applySetting(false))
   const disconnect = observeInput(input => {
-    menu = bindMenu(input, () => items, refresh)
+    menu = bindMenu(input, () => items, refresh, () => showOnClick === true)
     return () => {
       menu?.dispose()
       menu = undefined
@@ -27,6 +36,7 @@ function start() {
   refresh()
   window.addEventListener('pagehide', () => {
     stop()
+    stopSetting()
     disconnect()
   }, { once: true })
 }

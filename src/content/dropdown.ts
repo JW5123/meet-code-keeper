@@ -4,7 +4,8 @@ import { autofill } from './autofill'
 import { detectInput } from './detectInput'
 import css from './dropdown.css?inline'
 
-export function bindMenu(input: HTMLInputElement, data: () => Meetings | undefined, retry: () => void) {
+export function bindMenu(input: HTMLInputElement, data: () => Meetings | undefined,
+  retry: () => void, showOnClick: () => boolean) {
   const host = document.createElement('div')
   const shadow = host.attachShadow({ mode: 'open' })
   const style = document.createElement('style')
@@ -81,15 +82,24 @@ export function bindMenu(input: HTMLInputElement, data: () => Meetings | undefin
     position()
   }
 
-  input.addEventListener('focus', render, options)
-  input.addEventListener('click', render, options)
+  function openIfFocused() {
+    if (showOnClick() && document.activeElement === input) render()
+  }
+
+  function onInput() {
+    if (!showOnClick() && !input.value.trim()) return close()
+    render()
+  }
+
+  input.addEventListener('focus', openIfFocused, options)
+  input.addEventListener('click', openIfFocused, options)
   input.addEventListener('input', event => {
-    if (!(event as InputEvent).isComposing) render()
+    if (!(event as InputEvent).isComposing) onInput()
   }, options)
   input.addEventListener('compositionstart', () => { composing = true }, options)
   input.addEventListener('compositionend', () => {
     composing = false
-    if (document.activeElement === input) render()
+    if (document.activeElement === input) onInput()
   }, options)
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !e.isComposing && !menu.hidden) {
@@ -107,8 +117,10 @@ export function bindMenu(input: HTMLInputElement, data: () => Meetings | undefin
   window.addEventListener('resize', position, options)
   const sizes = new ResizeObserver(position)
   sizes.observe(input)
-  if (document.activeElement === input) render()
+  openIfFocused()
   return {
+    close,
+    openIfFocused,
     refresh() { if (!menu.hidden) render() },
     dispose() {
       controller.abort()

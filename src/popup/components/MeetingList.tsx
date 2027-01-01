@@ -3,6 +3,7 @@ import { Copy, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import type { Meeting, Meetings } from '../../domain/meeting'
 import { search } from '../../domain/search'
 import { read, watch } from '../../storage/meetings'
+import ShowOnClick from './ShowOnClick'
 
 interface Props {
   query: string
@@ -60,6 +61,7 @@ export default function MeetingList({ query, notice, change, edit, remove }: Pro
           onCompositionEnd={() => setComposition(undefined)}
           onChange={e => { setFeedback(undefined); change(e.target.value) }} />
       </label>
+      <ShowOnClick />
       {notice && <p role="status" className="text-teal-800">{notice}</p>}
       {failed ? <p role="alert">讀取失敗，請重試 <button onClick={() => setRetry(retry + 1)}>重試</button></p>
         : items && !matches.length ? <p className="py-8 text-center text-slate-500" role="status">
