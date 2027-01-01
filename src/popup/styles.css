@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply w-[390px] bg-white text-sm text-slate-800 antialiased; }
+  main { @apply flex min-h-[280px] max-h-[560px] flex-col gap-4 p-5; }
+  h1 { @apply flex items-center gap-2 text-lg font-bold; }
+  button { @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-medium hover:bg-slate-100 disabled:opacity-50; }
+  button svg { @apply size-4; }
+  input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-[15px]; }
+  input[aria-invalid=true] { @apply border-red-700; }
+  :focus-visible { @apply outline-2 outline-offset-1 outline-teal-700; }
+  [role=alert] { @apply text-red-700; }
+  dialog { @apply m-auto w-[340px] rounded-xl p-5 shadow-lg backdrop:bg-slate-900/40; }
+}
+.primary { @apply bg-teal-800 px-4 text-white hover:bg-teal-900; }

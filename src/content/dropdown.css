@@ -1,0 +1,31 @@
+:host { all: initial; }
+section {
+  position: fixed;
+  z-index: 2147483647;
+  overflow: auto;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+  background: white;
+  color: #182936;
+  box-shadow: 0 4px 20px #17374626, 0 0 0 1px #dce4e7;
+  font: 14px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+button, p {
+  display: block;
+  margin: 0;
+  padding: 10px 16px;
+  text-align: left;
+  font: inherit;
+}
+button {
+  width: 100%;
+  border: none;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { background: #e6f6f1; }
+button:focus-visible { outline: 2px solid #126657; outline-offset: -3px; }
+code { display: block; color: #566775; font-size: 13px; }
