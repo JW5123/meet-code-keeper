@@ -7,14 +7,15 @@ export type Preference = 'auto' | keyof typeof languages
 export function resolveLanguage(preference: Preference, browser: string) {
   if (preference !== 'auto') return preference
   const base = browser.toLowerCase().split(/[-_]/)[0]
-  return base === 'en' || base === 'ja' ? base : 'zh-Hant'
+  if (base === 'zh') return 'zh-Hant'
+  return base === 'ja' ? 'ja' : 'en'
 }
 
 export const i18n = createInstance()
 i18n.init({
   resources,
-  lng: 'zh-Hant',
-  fallbackLng: 'zh-Hant',
+  lng: 'en',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false },
   initAsync: false,
 })

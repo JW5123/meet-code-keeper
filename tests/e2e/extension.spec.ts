@@ -49,7 +49,7 @@ const saved = () => popup.evaluate(async () => (await chrome.storage.local.get('
 
 test('i18n 自動偵測、手動切換、跨入口同步及偏好保留', async () => {
   const ui = await popup.evaluate(() => chrome.i18n.getUILanguage())
-  const auto = /^ja/i.test(ui) ? 'ja' : /^en/i.test(ui) ? 'en' : 'zh-Hant'
+  const auto = /^ja/i.test(ui) ? 'ja' : /^zh/i.test(ui) ? 'zh-Hant' : 'en'
   const html = popup.locator('html')
   await expect(html).toHaveAttribute('lang', auto)
   await field().evaluate(el => {

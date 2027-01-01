@@ -3,7 +3,7 @@ import { resolveLanguage } from '../../src/i18n'
 
 test.each([
   ['zh-TW', 'zh-Hant'], ['zh-CN', 'zh-Hant'], ['en-US', 'en'], ['en_GB', 'en'],
-  ['ja', 'ja'], ['ja-JP', 'ja'], ['fr-FR', 'zh-Hant'],
+  ['ja', 'ja'], ['ja-JP', 'ja'], ['fr-FR', 'en'], ['ko-KR', 'en'], ['', 'en'],
 ])('自動偵測 %s', (locale, expected) => {
   expect(resolveLanguage('auto', locale)).toBe(expected)
 })
