@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    branches: [dev]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium --no-shell
+      - name: Build extension and run browser tests
+        run: npm run test:e2e
+      - name: Verify release version
+        if: github.ref_type == 'tag'
+        run: |
+          node <<'NODE'
+          const { version } = require('./package.json')
+          const manifest = require('./dist/manifest.json')
+          if (manifest.version !== version || process.env.GITHUB_REF_NAME !== 'v' + version) {
+            throw new Error('Tag, package.json and manifest.json versions must match')
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meet-code-keeper
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: meet-code-keeper
+          path: dist
+      - name: Publish extension ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="meet-code-keeper-${GITHUB_REF_NAME}.zip"
+          (cd dist && test -f manifest.json && zip -qr "../$archive" .)
+          gh release create "$GITHUB_REF_NAME" "$archive" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
