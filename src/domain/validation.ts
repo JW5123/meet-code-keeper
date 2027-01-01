@@ -25,9 +25,9 @@ export function validate(name: string, raw: string, items: Meetings, id?: string
   const code = normalizeCode(raw)
   const duplicate = items.find(item => item.id !== id && item.code === code)
   const errors = {
-    name: validName(name) ? '' : '請輸入 1～60 字的會議名稱',
-    code: !code ? '請輸入有效的 Meet 代碼或網址' :
-      duplicate ? '此代碼已儲存為「' + duplicate.name + '」' : '',
+    name: validName(name) ? '' : 'invalidName',
+    code: !code ? 'invalidCode' : duplicate ? 'duplicate' : '',
+    duplicateName: duplicate?.name,
   }
   if (!code || errors.name || errors.code) return { errors }
   return { value: { name: name.trim(), code } }

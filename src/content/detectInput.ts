@@ -1,4 +1,4 @@
-const codeLabel = /\b(?:enter (?:a |the )?(?:meeting )?code|meeting code|code or (?:a )?(?:link|nickname))\b|(?:輸入|會議)\s*(?:會議)?代碼|代碼或連結/i
+const codeLabel = /\b(?:enter (?:a |the )?(?:meeting )?code|meeting code|code or (?:a )?(?:link|nickname))\b|(?:輸入|會議)\s*(?:會議)?代碼|代碼或連結|会議コード|コード(?:または|か)リンク/i
 
 function matches(input: HTMLInputElement) {
   if (!['text', 'url'].includes(input.type) || input.readOnly || input.matches(':disabled') ||

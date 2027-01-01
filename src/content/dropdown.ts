@@ -3,6 +3,7 @@ import { search } from '../domain/search'
 import { autofill } from './autofill'
 import { detectInput } from './detectInput'
 import css from './dropdown.css?inline'
+import { i18n } from '../i18n'
 
 export function bindMenu(input: HTMLInputElement, data: () => Meetings | undefined, retry: () => void) {
   const host = document.createElement('div')
@@ -50,15 +51,15 @@ export function bindMenu(input: HTMLInputElement, data: () => Meetings | undefin
     if (composing || filling) return
     if (detectInput() !== input) return close()
     const items = data()
+    menu.lang = i18n.language
     const matches = search(items ?? [], input.value)
     menu.replaceChildren()
     if (!matches.length) {
       const status = document.createElement('p')
       status.role = 'status'
-      status.textContent = !items ? '讀取失敗，請重試' : items.length ? '找不到符合的會議' :
-        '請從工具列開啟 Meet Code Keeper 新增會議'
+      status.textContent = i18n.t(!items ? 'readFailed' : items.length ? 'noMatch' : 'emptyMenu')
       menu.append(status)
-      if (!items) button('重試', retry)
+      if (!items) button(i18n.t('retry'), retry)
     }
     for (const item of matches) {
       const row = button(item.name, () => {

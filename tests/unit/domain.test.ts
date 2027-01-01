@@ -31,7 +31,7 @@ test('以 Unicode 字元計算去除空白後的名稱', () => {
 })
 
 test('標準代碼查重、排除自身、允許重名', () => {
-  expect(validate('B', 'ABCDEFGHIJ', [first]).errors?.code).toContain(first.name)
+  expect(validate('B', 'ABCDEFGHIJ', [first]).errors).toMatchObject({ code: 'duplicate', duplicateName: first.name })
   expect(validate('B', first.code, [first], first.id).value).toBeDefined()
   expect(validate(first.name, second.code, [first]).value).toBeDefined()
 })
