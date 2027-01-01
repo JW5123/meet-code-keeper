@@ -1,23 +1,30 @@
 # Meet Code Keeper
 
-將常用 Google Meet 會議存成具名清單，在 Meet 首頁搜尋並填入代碼。資料只保存在目前的 Chrome 設定檔。
+**Meet Code Keeper** 是一款 Chrome 擴充功能，讓你用好記的名稱儲存常用的 Google Meet 會議。例如，把每週例會存成「專案晨會」，下次只要在 Meet 首頁輸入「晨會」，選取結果就能填入代碼，再按「加入」即可。
+
+會議清單與偏好設定只保存在目前的 Chrome 設定檔，不會跨裝置同步。
+
+## 安裝方式
+
+1. 下載 [meet-code-keeper-v1.0.0.zip](https://github.com/JW5123/meet-code-keeper/releases/download/v1.0.0/meet-code-keeper-v1.0.0.zip) 並解壓縮。
+2. 在桌面版 Chrome 開啟 `chrome://extensions/`，啟用「開發人員模式」。
+3. 點選「載入未封裝項目」，選擇解壓後含有 `manifest.json` 的資料夾。
+4. 重新整理已開啟的 Meet 首頁，從 Chrome 工具列開啟 Meet Code Keeper，新增第一場會議。
 
 ## 使用技術
 
 Chrome Extension MV3、TypeScript、React、react-i18next、Tailwind CSS、Lucide React、Vite、CRXJS。
 
-## 安裝
+## 從原始碼建置
 
-準備桌面版 Chrome、Node.js 22.12 以上與 npm，在專案根目錄執行
+準備 Node.js 22.12 以上與 npm，在專案根目錄執行
 
 ```sh
 npm ci
 npm run build
 ```
 
-1. 開啟 `chrome://extensions/`，啟用「開發人員模式」。
-2. 點選「載入未封裝項目」，選擇 `dist/`。
-3. 重新整理已開啟的 Meet 首頁。
+建置完成後，依照上方安裝步驟 2～4 載入 `dist/` 資料夾。
 
 ## 使用
 
