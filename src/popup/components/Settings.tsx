@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
 import { languages, type Preference } from '../../i18n'
+import ShowOnClick from './ShowOnClick'
 
 export default function Settings({ value, back }: { value: Preference, back: () => void }) {
   const { t } = useTranslation()
@@ -39,5 +40,6 @@ export default function Settings({ value, back }: { value: Preference, back: () 
       </div>
     </fieldset>
     {failed && <p role="alert">{t('saveFailed')}</p>}
+    <ShowOnClick />
   </main>
 }

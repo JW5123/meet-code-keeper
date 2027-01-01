@@ -1,6 +1,9 @@
 const zh = {
   settings: '設定',
   back: '返回',
+  showOnClick: '點擊 Meet 輸入框時顯示會議代碼',
+  settingReadFailed: '無法讀取設定',
+  settingSaveFailed: '設定儲存失敗，請重試',
   language: '顯示語言',
   auto: '自動偵測（跟隨瀏覽器）',
   add: '新增會議',
@@ -35,6 +38,9 @@ const zh = {
 const en: typeof zh = {
   settings: 'Settings',
   back: 'Back',
+  showOnClick: 'Show meeting codes when I click the Meet input field',
+  settingReadFailed: 'Couldn’t load the setting.',
+  settingSaveFailed: 'Couldn’t save the setting. Please try again.',
   language: 'Display language',
   auto: 'Automatic (browser language)',
   add: 'Add meeting',
@@ -69,6 +75,9 @@ const en: typeof zh = {
 const ja: typeof zh = {
   settings: '設定',
   back: '戻る',
+  showOnClick: 'Meet の入力欄をクリックしたときに会議コードを表示',
+  settingReadFailed: '設定を読み込めませんでした。',
+  settingSaveFailed: '設定を保存できませんでした。もう一度お試しください。',
   language: '表示言語',
   auto: '自動（ブラウザの言語）',
   add: '会議を追加',
